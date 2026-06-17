@@ -98,21 +98,26 @@ Elite boxers exhibit **superior proprioceptive acuity**, particularly in the **w
 ### **1. The Feedback Loop (Sub-200ms Timeline)**
 
 ```mermaid
-%%{init: {'theme': 'base', 'gantt': {'axisFormat': 'ms'}}}%%
-gantt
-    title HPES Feedback Loop for 1-2 Combo
-    axisFormat ms
-    section Sensory Input
-    Jab Impact          :a1, 0, 20
-    Haptic Signal       :a2, 10, 60
-    Proprioceptive Input :a3, 20, 80
-    section Neural Processing
-    Somatosensory Cortex :b1, 50, 100
-    Cerebellar Comparison :b2, 70, 120
-    Motor Cortex Activation :b3, 90, 150
-    section Motor Output
-    Cross Initiation    :c1, 120, 200
+sequenceDiagram
+    title HPES Feedback Loop for 1-2 Combo (ms)
+    participant Jab as Jab Impact
+    participant Haptic as Haptic Signal
+    participant Proprio as Proprioceptive Input
+    participant S1 as Somatosensory Cortex
+    participant Cerebellum as Cerebellar Comparison
+    participant MotorCortex as Motor Cortex
+    participant Cross as Cross Initiation
+
+    Jab->>Haptic: 0-20ms (Glove/knuckle mechanoreceptors fire)
+    Haptic->>Proprio: 10-60ms (Signal propagation)
+    Proprio->>S1: 20-80ms (Reaches somatosensory cortex)
+    S1->>Cerebellum: 50-100ms (Predictive comparison)
+    Cerebellum->>MotorCortex: 70-120ms (Low PE → trigger next punch)
+    MotorCortex->>Cross: 90-150ms (Motor program activation)
+    Cross->>Cross: 120-200ms (Cross begins)
 ```
+
+**Timeline Breakdown:**
 
 1. **0–20 ms:** Jab lands → **glove/knuckle mechanoreceptors fire**.
 2. **20–80 ms:** Signals reach **somatosensory cortex (S1) and cerebellum**.

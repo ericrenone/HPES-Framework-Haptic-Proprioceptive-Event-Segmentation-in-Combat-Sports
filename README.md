@@ -98,9 +98,10 @@ Elite boxers exhibit **superior proprioceptive acuity**, particularly in the **w
 ### **1. The Feedback Loop (Sub-200ms Timeline)**
 
 ```mermaid
+%%{init: {'theme': 'base', 'gantt': {'axisFormat': 'ms'}}}%%
 gantt
     title HPES Feedback Loop for 1-2 Combo
-    dateFormat  ms
+    axisFormat ms
     section Sensory Input
     Jab Impact          :a1, 0, 20
     Haptic Signal       :a2, 10, 60
